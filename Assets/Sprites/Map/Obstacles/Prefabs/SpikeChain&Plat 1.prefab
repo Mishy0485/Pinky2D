@@ -2043,7 +2043,7 @@ HingeJoint2D:
   m_BreakAction: 3
   m_AutoConfigureConnectedAnchor: 1
   m_Anchor: {x: 0, y: 0}
-  m_ConnectedAnchor: {x: 0.02599969, y: -2.0259995}
+  m_ConnectedAnchor: {x: 0.025999766, y: -2.025999}
   m_UseConnectedAnchor: 1
   m_UseMotor: 0
   m_Motor:
@@ -3024,7 +3024,7 @@ GameObject:
   - component: {fileID: 9142989965629449251}
   m_Layer: 0
   m_Name: Box
-  m_TagString: Untagged
+  m_TagString: DeathTrigger
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3346,7 +3346,7 @@ HingeJoint2D:
   m_BreakAction: 3
   m_AutoConfigureConnectedAnchor: 1
   m_Anchor: {x: 0, y: 0}
-  m_ConnectedAnchor: {x: -0.0050001433, y: -2.0339994}
+  m_ConnectedAnchor: {x: -0.005000183, y: -2.0339997}
   m_UseConnectedAnchor: 1
   m_UseMotor: 0
   m_Motor:

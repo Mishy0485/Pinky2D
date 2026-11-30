@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class PersonaMoveScript : MonoBehaviour
 {
@@ -35,14 +36,14 @@ public class PersonaMoveScript : MonoBehaviour
 
     [Header("Death")]
     bool isDieing = false;
-    Transform checkPointTransform;
-    CheckPointScript flagScript;
+    //Transform checkPointTransform;
+    //CheckPointScript flagScript;
     
 
     void Start()
     {
-        checkPointTransform = GameObject.FindGameObjectWithTag("Respawn").transform;
-        flagScript = GameObject.FindGameObjectWithTag("Respawn").GetComponent<CheckPointScript>();
+        //checkPointTransform = GameObject.FindGameObjectWithTag("Respawn").transform;
+        //flagScript = GameObject.FindGameObjectWithTag("Respawn").GetComponent<CheckPointScript>();
     }
 
     void Update()
@@ -56,7 +57,7 @@ public class PersonaMoveScript : MonoBehaviour
         Gravity();
     }
 
-    private void FixedUpdate()
+    /*private void FixedUpdate()
     {
         ReSpawn();
     }
@@ -69,7 +70,7 @@ public class PersonaMoveScript : MonoBehaviour
             anim.SetBool("isPersonaDieing", isDieing);
             gameObject.transform.position = checkPointTransform.position;
         }
-    }
+    }*/ // TO RESPAWN BUT NOW USELESS
 
     public void FlipSprite()
     {
@@ -115,21 +116,25 @@ public class PersonaMoveScript : MonoBehaviour
     }
     public void Hit()
     {
-        anim.SetBool("isPersonaDieing", true);
-    }
+        isDieing = true;
+        anim.SetBool("isPersonaDieing", isDieing);
+    } // CALLED SOMEWHERE ??
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("DeathTrigger"))
         {
             isDieing = true;
-            anim.SetBool("isPersonaDieing", isDieing);
+            anim.SetBool("isPersonaDieing", isDieing); // WHY DOESN'T IT WORK
+
+            System.Threading.Thread.Sleep(50);
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex); // RELOAD SCENE : WORKS
         }
 
-        if (collision.gameObject.CompareTag("Obstacle"))
-        {
-            isPushing = true;
-        }
+        //if (collision.gameObject.CompareTag("Obstacle"))  NON UTILE POUR LE MOMENT
+        //{
+        //    isPushing = true;
+        //}
     }
 
     private void OnCollisionExit2D(Collision2D collision)

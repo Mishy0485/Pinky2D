@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 844592021905988351}
   m_Layer: 0
   m_Name: Bullet
-  m_TagString: Untagged
+  m_TagString: DeathTrigger
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -191,4 +191,3 @@ MonoBehaviour:
   Rb: {fileID: 7419439831025452983}
   side: -1
   moveSpeed: 3
-  DeadZone: -30

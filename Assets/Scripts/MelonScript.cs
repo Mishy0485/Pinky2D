@@ -9,21 +9,25 @@ public class MelonScript : MonoBehaviour
     float timing = 1f;
     bool isCollected = false;
 
+    [SerializeField] private StarManager stars;
+
     void Update()
     {
-        if(isCollected)
-        { 
-            if(timer >= timing)
-            { 
-                Destroy(gameObject);
-            }
-            timer += Time.deltaTime;
+        if (!isCollected) return;
+
+        if (timer >= timing)
+        {
+            Destroy(gameObject);
         }
+        timer += Time.deltaTime;
     }
 
     public void OnTriggerEnter2D(Collider2D collision)
     {
+        if (isCollected) return;
+       
         isCollected = true;
         anim.SetTrigger("Collecting");
+        stars.IncrStar();
     }
 }

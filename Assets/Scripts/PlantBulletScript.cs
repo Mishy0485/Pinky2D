@@ -22,6 +22,11 @@ public class PlantBulletScript : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            Destroy(gameObject);
+        }
+
         if (collision.gameObject.CompareTag("DirectionTrigger"))
         {
             Destroy(gameObject);
